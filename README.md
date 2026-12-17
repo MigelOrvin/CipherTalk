@@ -1,6 +1,6 @@
 # CipherTalk
 
-CipherTalk adalah aplikasi percakapan satu lawan satu untuk praktikum kriptografi. Dua pengguna dapat bertukar pesan di satu komputer dan membandingkan isi pesan di browser dengan data terenkripsi yang tersimpan di server.
+CipherTalk adalah aplikasi percakapan satu ke satu. Dua pengguna dapat bertukar pesan di satu komputer dan membandingkan isi pesan di browser dengan data terenkripsi yang tersimpan di server.
 
 **Untuk mencoba di Windows 11**, pasang Node.js, unduh dan ekstrak seluruh proyek, lalu klik dua kali `Mulai.bat`. Siapkan koneksi internet untuk instalasi pertama.
 
