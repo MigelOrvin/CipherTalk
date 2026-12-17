@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CipherTalk · Monitor</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/monitor.js"></script>
+  </head>
+  <body>
+    <main class="monitor">
+      <header>
+        <div class="brand" data-i="logo">CipherTalk</div>
+        <button id="exit" hidden data-i="out">Keluar</button>
+      </header>
+      <form id="gate">
+        <h2>Monitor server</h2>
+        <p>Salin kode monitor dari terminal Node.js.</p>
+        <label for="code">Kode monitor</label
+        ><input type="password" id="code" required autocomplete="off" />
+        <p id="error" class="error" role="alert"></p>
+        <button class="primary">Buka monitor</button>
+      </form>
+      <section id="dashboard" hidden>
+        <div class="row">
+          <h2>Monitor server</h2>
+          <span class="live" id="status">Terhubung</span>
+        </div>
+        <div class="stats">
+          <article>Total akun<b id="users"></b></article>
+          <article>Online<b id="online"></b></article>
+          <article>Pesan tersimpan<b id="count"></b></article>
+        </div>
+        <div class="table">
+          <header>
+            <b data-i="activity">Pesan terbaru</b
+            ><small>SQLite · 40 terakhir</small>
+          </header>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Waktu</th>
+                  <th>Pengirim</th>
+                  <th>Penerima</th>
+                  <th>Ciphertext + tag (Base64)</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="fine" id="none">Belum ada pesan.</p>
+        </div>
+        <p class="fine">
+          Pembaruan setiap 2 detik. Pilih ciphertext untuk melihat data lengkap.
+          Waktu mengikuti perangkat ini.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

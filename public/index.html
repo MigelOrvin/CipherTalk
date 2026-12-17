@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CipherTalk</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="auth">
+      <section class="sky">
+        <div class="brand" data-i="logo">CipherTalk</div>
+        <div>
+          <span class="over">ENKRIPSI END-TO-END</span>
+          <h1>Antara kita<br /><em>berdua.</em></h1>
+
+        </div>
+        <img class="birds" src="sky.svg" alt="Dua burung berbincang lewat telepon kaleng" />
+        <small data-i="lock">Kunci privat tersimpan di browser ini</small>
+      </section>
+      <section class="signin">
+        <form id="access">
+          <div class="brand mobile" data-i="logo">CipherTalk</div>
+          <img class="mobile art" src="sky.svg" alt="" /><h2 id="welcome">Selamat datang</h2>
+          <p id="intro">Masuk dari profil browser tempat kamu mendaftar.</p>
+          <div class="tabs">
+            <button type="button" id="login" class="active">Masuk</button
+            ><button type="button" id="register">Daftar</button>
+          </div>
+          <label for="user">Nama pengguna</label
+          ><input
+            id="user"
+            placeholder="misalnya migel"
+            autocomplete="username"
+            required
+            pattern="[A-Za-z0-9_]{3,20}"
+            title="3–20 huruf, angka atau garis bawah"
+          />
+          <label for="pass">Kata sandi</label>
+          <div class="field">
+            <input
+              type="password"
+              id="pass"
+              minlength="8"
+              maxlength="128"
+              required
+              placeholder="Minimal 8 karakter"
+              autocomplete="current-password"
+            /><button
+              type="button"
+              id="show"
+              aria-label="Tampilkan kata sandi"
+              data-i="eye"
+            ></button>
+          </div>
+          <p class="error" id="warning" role="alert"></p>
+          <button class="primary" id="enter">
+            <span id="action">Masuk</span><i data-i="arrow"></i>
+          </button>
+          <p class="fine">
+            Gunakan akun demo. Menghapus data situs akan menghilangkan kunci dan
+            akses ke riwayat pesan.
+          </p>
+        </form>
+      </section>
+    </main>
+    <main id="workspace" hidden>
+      <aside>
+        <div class="brand" data-i="logo">CipherTalk</div>
+        <h2>Percakapan</h2>
+        <div class="field search" data-i="search">
+          <input
+            type="search"
+            id="search"
+            placeholder="Cari pengguna"
+            aria-label="Cari pengguna"
+          />
+        </div>
+        <div id="contacts"></div>
+        <div class="account">
+          <span class="avatar" id="avatar"></span>
+          <div>
+            <b id="myname"></b><small id="network">Menghubungkan…</small>
+          </div>
+          <button
+            id="logout"
+            title="Keluar"
+            aria-label="Keluar"
+            data-i="out"
+          ></button>
+        </div>
+      </aside>
+      <section id="room">
+        <div id="empty">
+          <i data-i="chat"></i>
+          <h2>Mulai percakapan</h2>
+          <p>Pilih kontak atau daftar akun kedua di browser lain.</p>
+        </div>
+        <div id="thread" hidden>
+          <header>
+            <button
+              class="mobile"
+              id="back"
+              data-i="back"
+              aria-label="Daftar kontak"
+            ></button
+            ><span id="initial" class="avatar"></span>
+            <div><b id="peer"></b><small id="presence"></small></div>
+            <button
+              id="inspect"
+              data-i="info"
+              aria-label="Detail keamanan"
+              title="Detail keamanan"
+            ></button>
+          </header>
+          <div id="messages"></div>
+          <div id="alert" role="alert" class="error"></div>
+          <form id="composer">
+            <textarea
+              id="draft"
+              rows="1"
+              placeholder="Tulis pesan…"
+              aria-label="Pesan"
+              required
+            ></textarea
+            ><button
+              class="primary"
+              id="send"
+              data-i="send"
+              aria-label="Kirim pesan"
+            ></button>
+          </form>
+        </div>
+      </section>
+      <section id="inspector" hidden>
+        <header>
+          <b>Detail keamanan</b
+          ><button id="close" aria-label="Tutup" data-i="close"></button>
+        </header>
+        <div class="panel">
+          <strong data-i="safe">Enkripsi end-to-end</strong>
+          <p>Klik gelembung pesan untuk memeriksa data yang diterima server.</p>
+          <small>Enkripsi pesan</small><b>AES-256-GCM</b
+          ><small>Pembungkus kunci</small><b>RSA-OAEP · 3072 bit</b
+          ><small>Tanda tangan</small><b>ECDSA · P-256</b>
+          <div id="details"></div>
+          <details open>
+            <summary>Sidik jari kunci</summary>
+            <p>
+              Bandingkan kedua kode secara langsung dengan lawan bicara sebelum
+              mempercayai identitasnya.
+            </p>
+            <div id="prints"></div>
+            <button id="trust">Kode sudah cocok</button>
+          </details>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
